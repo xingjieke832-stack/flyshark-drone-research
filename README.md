@@ -1,6 +1,40 @@
+<div align="center">
+
+<img src="assets/project-hero.svg" alt="Flyshark · UAV research and autonomous navigation" width="100%" />
+
 # Flyshark 无人机自主导航大创项目
 
+**视觉惯性定位 · 飞控通信 · 路径规划 · 自主导航**
+
+[系统架构](#系统架构)　·　[阶段成果](#阶段成果与实验验收)　·　[30 天计划](一个月项目推进计划/01_30天推进计划.md)　·　[研究任务](https://github.com/xingjieke832-stack/flyshark-drone-research/issues)
+
+</div>
+
 大学生创新创业训练项目工作仓库。以 Flyshark / Fast-Drone-250 的现有 ROS1 工程为复刻基础，逐步完成单机仿真、D435 图像采集、飞控通信、视觉定位与路径规划的验证，为申报书中的 ROS2、ORB-SLAM3、自主巡航、避障和人物跟随研究建立可重复的实验基线。
+
+## 技术栈 · Tech stack
+
+**无人机参考工程与导航**
+
+![ROS1 Noetic](assets/badges/ros1.svg) ![PX4](assets/badges/px4.svg) ![MAVROS](assets/badges/mavros.svg) ![RealSense D435](assets/badges/realsense.svg) ![VINS-Fusion](assets/badges/vins-fusion.svg) ![EGO-Planner](assets/badges/ego-planner.svg)
+
+**工程环境**
+
+![Ubuntu](assets/badges/ubuntu.svg) ![Git](assets/badges/git.svg) ![Bash](assets/badges/bash.svg)
+
+**后续研究与学习方向**
+
+![ROS2 Jazzy](assets/badges/ros2.svg) ![ORB-SLAM3](assets/badges/orb-slam3.svg) ![Autonomous Navigation](assets/badges/navigation.svg) ![Obstacle Avoidance](assets/badges/avoidance.svg) ![Person Following](assets/badges/following.svg)
+
+## 阶段成果与实验验收
+
+<p align="center"><img src="assets/research-progress.svg" alt="已完成源码基线校验、30 天研究计划和 5 个初始 GitHub 任务的工程准备" width="100%" /></p>
+
+- **源码基线已整理。** 已记录原始 Flyshark 归档 SHA-256，定位启动脚本、规划管理、仿真、视觉定位与控制模块入口。详见 [源码基线与参考依赖](仓库创建与维护/03_源码基线与依赖.md)。
+- **30 天可复现实验计划。** 包含 ROS 发布订阅、单机仿真、相机出图、IMU 频率、VINS 定位及 ROS2 入门；已配套 [实操手册](一个月项目推进计划/02_实操手册.md) 和 [源码地图](一个月项目推进计划/03_源码地图与参考资料.md)。
+- **项目任务管理。** 已建立 5 项初始研究任务和 [实验验收记录](一个月项目推进计划/04_进度与验收记录.md)，用于后续保存轨迹、日志、频率测量及实物设备证据。
+
+当前仓库展示的是已整理并核对的工程准备成果。仿真运行、定位性能和实机飞行指标待实际测量后更新。
 
 ## 当前状态
 
@@ -17,6 +51,12 @@
 
 ## 系统架构
 
+<p align="center"><img src="assets/architecture.svg" alt="Flyshark 参考工程数据流：D435 与飞控 IMU 进入 VINS-Fusion，位姿和深度输入 EGO-Planner，轨迹指令经控制接口返回 MAVROS" width="100%" /></p>
+
+<details>
+<summary>展开 Mermaid 架构说明</summary>
+
+
 ```mermaid
 flowchart LR
     D435[D435 相机] -->|双目红外| RS[RealSense ROS]
@@ -29,6 +69,8 @@ flowchart LR
     C --> MR
     S[单机仿真] -->|仿真里程计与环境| E
 ```
+
+</details>
 
 该图整理了参考工程的数据流，真机接口和具体话题须在对应环境中核对。
 
@@ -52,3 +94,7 @@ flowchart LR
 4. 每次只调整一个有明确目的的模块或参数，保存修改记录、测试结果和可回退的 Git 提交。
 
 本仓库为公开研究仓库。引用与改动第三方源码时保留其许可证、版权和来源说明，原始参考包在本地管理。
+
+---
+
+<p align="center"><sub><a href="https://github.com/xingjieke832-stack">xiaoxin · 项目作品集</a>　·　<a href="assets/badges/ATTRIBUTION.md">徽章来源</a></sub></p>
