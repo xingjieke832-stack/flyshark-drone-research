@@ -14,6 +14,8 @@ git branch --show-current
 
 首次使用 Git 同步私有仓库时，需要使用能够访问 `xingjieke832-stack/flyshark-drone-research` 的 GitHub 账号完成 Git 身份验证。内置浏览器网页登录与本地 Git 身份验证相互独立。GitHub HTTPS 可使用 Git Credential Manager 的浏览器登录流程，也可使用自己已经配置的 SSH 身份。克隆或拉取成功后再开始分支操作。
 
+初次同步请按[首次本地同步](04_首次本地同步.md)关联已经存在于 GitHub 的提交历史。
+
 如果现阶段仅通过网页管理，进入 GitHub 仓库页面的相应文件，点击铅笔图标编辑，填写提交描述并提交；新增文件可选择 **Add file**。本地改动则在验证 Git 同步后统一向远端提交。
 
 ## 2. 开发分支与更新
@@ -40,7 +42,7 @@ git push -u origin sim/day09-single-drone
 
 按实际修改选择 `git add` 路径。审查暂存区时，确认实验报告不含账户密钥、个人资料、未授权材料和大型原始数据。上述命令为示例，未完成实验时可以提交失败原因和下一步排查记录。
 
-提交信息可使用 `docs:`（学习文档）、`feat:`（新 functionality）、`fix:`（修复）、`test:`（实验或测试）、`config:`（参数），后跟模块和改动内容。
+提交信息可使用 `docs:`（学习文档）、`feat:`（新功能）、`fix:`（修复）、`test:`（实验或测试）、`config:`（参数），后跟模块和改动内容。
 
 ## 4. 合并与团队协作
 
