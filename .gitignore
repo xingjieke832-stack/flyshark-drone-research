@@ -1,0 +1,54 @@
+# 原始资料、设备镜像及安装包
+/Flyshark_drone无人机资料/
+/Solidworks安装包+安装、卸载教程/
+
+# ROS / Catkin / Colcon 构建输出
+**/build/
+**/devel/
+**/install/
+**/log/
+**/.catkin_tools/
+**/.ros/
+**/__pycache__/
+*.pyc
+*.o
+*.so
+
+# 大型采集数据、虚拟机、系统镜像及压缩包
+*.bag
+*.bag.active
+*.db3
+*.mcap
+*.vmdk
+*.vmx
+*.vmem
+*.vmsn
+*.iso
+*.img
+*.zip
+*.7z
+*.rar
+*.exe
+*.dmg
+*.mp4
+*.avi
+*.log
+
+# 本机配置、账号信息及编辑器临时文件
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials.*
+secrets.*
+*密码*
+*密匙*
+*.swp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
