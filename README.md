@@ -15,7 +15,7 @@
 **成果速览**
 
 - **源码基线与模块索引**：已记录原始归档 SHA-256，梳理相机、定位、规划、控制与单机仿真的关键入口。
-- **30 天复现实验计划**：覆盖 ROS1 基础、EGO-Planner 仿真、D435 / IMU 数据和 VINS-Fusion 定位，配有实操手册与验收记录。
+- **30 天复现实验计划**：覆盖 ROS1 基础、EGO-Planner 仿真、D430 / IMU 数据和 VINS-Fusion 定位，配有实操手册与验收记录。
 - **5 项初始研究任务**：把源码追踪、环境检查、发布订阅、单机仿真及硬件核查转化为可追踪的工程任务。
 
 [源码基线](仓库创建与维护/03_源码基线与依赖.md) · [30 天实验计划](一个月项目推进计划/01_30天推进计划.md) · [实验任务](https://github.com/xingjieke832-stack/flyshark-drone-research/issues)
@@ -44,7 +44,7 @@
 
 ```mermaid
 flowchart LR
-    D435[D435 相机] -->|双目红外| RS[RealSense ROS]
+    D430[D430 相机] -->|双目红外| RS[RealSense ROS]
     RS -->|图像| V[VINS-Fusion]
     PX[PX4 飞控] -->|MAVLink| MR[MAVROS]
     MR -->|IMU| V
@@ -73,10 +73,10 @@ flowchart LR
 
 | 模块 | 已知状态 | 下一项可验证成果 |
 | --- | --- | --- |
-| 硬件 | D435、香橙派初步固定，电机电调装配及遥控设备待推进 | 实际设备与版本清单 |
-| ROS1 | 已有 Flyshark 源码与随附虚拟机，ROS 正在学习 | Noetic 环境、发布订阅实验 |
-| EGO-Planner | 本地存在单机仿真入口 | 可重复的仿真轨迹、3 次目标尝试记录 |
-| 视觉定位 | 本地存在 D435 驱动与 VINS-Fusion 配置 | 图像、IMU 频率与定位输出记录 |
+| 硬件 | 飞控（MicoAir743 V2 / PX4 1.15.4）、D430（`VID_8086&PID_0AD4`，USB 3.2、固件 5.12.7.191，无 RGB）、香橙派 5 已安装到位，电机电调装配及遥控设备待推进 | 香橙派 5 机载部署与实际尺寸复核 |
+| ROS1 | Ubuntu 20.04.6 LTS + ROS1 Noetic 虚拟机已跑通，已配置 `realsense2_camera 2.3.2`、`mavros 1.20.0`、`VINS-Fusion`、`ego_planner` | 发布订阅基础练习与参数对比 |
+| EGO-Planner | 单机随机森林仿真已跑通（RViz 选点轨迹已验证） | `map/obs_num` 参数对比与 3 次重复尝试记录 |
+| 视觉定位 | D430 双目红外/深度 30.03–30.05 Hz + 飞控 IMU 190 Hz + VINS-Fusion 15.00 Hz 位姿已实测跑通，并录存 14.7 s 同步 `rosbag` | 香橙派 5 端复测与离线回放评估 |
 | ROS2 / ORB-SLAM3 | 申报研究方向，尚待独立评估与验证 | Jazzy 入门实验、定位接口对照 |
 | 人物跟随 | 后续研究需求 | 目标定义、离线或仿真验证方案 |
 
@@ -112,7 +112,7 @@ roslaunch ego_planner single_run_in_sim.launch
 ## 研究推进原则
 
 1. 先跑通 ROS1 Noetic 参考工程的单机仿真，记录实际环境和版本。
-2. 在工作台上验证 D435、IMU 和定位输出，建立可复现实验资料。
+2. 在工作台上验证 D430、IMU 和定位输出，建立可复现实验资料。
 3. 在独立环境中学习 ROS2 Jazzy，对照定位、规划和控制接口后逐步推进申报路线。
 4. 每次只调整一个有明确目的的模块或参数，保存修改记录、测试结果和可回退的 Git 提交。
 
