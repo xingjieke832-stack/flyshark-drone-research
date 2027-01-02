@@ -24,7 +24,7 @@
 
 **无人机参考工程与导航**
 
-![ROS1 Noetic](assets/badges/ros1.svg) ![PX4](assets/badges/px4.svg) ![MAVROS](assets/badges/mavros.svg) ![RealSense D435](assets/badges/realsense.svg) ![VINS-Fusion](assets/badges/vins-fusion.svg) ![EGO-Planner](assets/badges/ego-planner.svg)
+![ROS1 Noetic](assets/badges/ros1.svg) ![PX4](assets/badges/px4.svg) ![MAVROS](assets/badges/mavros.svg) ![RealSense D430](assets/badges/realsense.svg) ![VINS-Fusion](assets/badges/vins-fusion.svg) ![EGO-Planner](assets/badges/ego-planner.svg)
 
 **工程环境**
 
@@ -36,7 +36,7 @@
 
 ## 系统架构
 
-<p align="center"><img src="assets/architecture.svg" alt="Flyshark 参考工程数据流：D435 与飞控 IMU 进入 VINS-Fusion，位姿和深度输入 EGO-Planner，轨迹指令经控制接口返回 MAVROS" width="100%" /></p>
+<p align="center"><img src="assets/architecture.svg" alt="Flyshark 数据流：D430 与飞控 IMU 进入 VINS-Fusion，位姿和深度输入 EGO-Planner，轨迹指令经控制接口返回 MAVROS" width="100%" /></p>
 
 <details>
 <summary>展开 Mermaid 架构说明</summary>
